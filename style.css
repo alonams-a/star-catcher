@@ -1,0 +1,77 @@
+/* קובץ CSS = "הבגדים" של הדף: צבעים, גדלים, מיקומים */
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;              /* מסדר את הכל בטור, באמצע */
+  flex-direction: column;
+  align-items: center;
+  font-family: Arial, sans-serif;
+  background: linear-gradient(#1a1f3c, #3a2f6b);
+  color: white;
+}
+
+h1 {
+  margin: 16px 0 8px;
+}
+
+.hud {
+  display: flex;
+  gap: 40px;
+  font-size: 20px;
+  margin-bottom: 8px;
+}
+
+canvas {
+  background: #0d1126;
+  border: 3px solid #ffd54a;
+  border-radius: 12px;
+  max-width: 95vw;            /* בטלפון הקנבס מתכווץ כדי להיכנס למסך */
+  touch-action: none;         /* מונע גלילה של הדף כשמזיזים באצבע */
+}
+
+button {
+  margin-top: 12px;
+  padding: 12px 32px;
+  font-size: 20px;
+  border: none;
+  border-radius: 999px;
+  background: #ffd54a;
+  color: #1a1f3c;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #ffe58a;
+}
+
+/* קבוצת כפתורים זה לצד זה */
+.buttons {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+/* כפתור משני - בצבע אחר */
+button.secondary {
+  background: transparent;
+  color: #ffd54a;
+  border: 2px solid #ffd54a;
+}
+
+button.small {
+  font-size: 14px;
+  padding: 6px 16px;
+}
+
+/* מחלקה שמסתירה אלמנט. JavaScript מוסיף ומוריד אותה */
+.hidden {
+  display: none !important;
+}
+
+.help {
+  opacity: 0.7;
+  text-align: center;
+  padding: 0 12px;
+}
