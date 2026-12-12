@@ -13,7 +13,7 @@ const soundBtn = document.getElementById("soundBtn");
 
 // ===== 2. משתנים = "הזיכרון" של המשחק =====
 let basket = { x: 170, y: 450, width: 60, height: 20, speed: 7 };
-let items = [];        // כל הדברים שנופלים (כוכבים ופצצות)
+let items = [];        // כל הדברים שנופלים (ריבועים ופצצות)
 let popups = [];       // טקסטים קטנים שעולים למעלה, כמו "+1"
 let score = 0;         // במצב קלאסי: הניקוד. במצב שלבים: כמה כוכבים נתפסו בשלב
 let lives = 3;
@@ -192,7 +192,7 @@ function draw() {
   // הפריטים הנופלים (אימוג'י הם פשוט טקסט!)
   ctx.font = "28px Arial";
   for (const item of items) {
-    ctx.fillText(item.type === "star" ? "⭐" : "💣", item.x, item.y);
+    ctx.fillText(item.type === "star" ? "⬜" : "💣", item.x, item.y);
   }
 
   // הטקסטים הקטנים ("+1")
@@ -223,7 +223,7 @@ function updateHud() {
     scoreBox.innerHTML = "ניקוד: <b>" + score + "</b>";
     bestBox.innerHTML = "שיא: <b>" + bestClassic + "</b>";
   } else {
-    scoreBox.innerHTML = "שלב " + level + " · ⭐ <b>" + score + "/" + levelSettings(level).target + "</b>";
+    scoreBox.innerHTML = "שלב " + level + " · ⬜ <b>" + score + "/" + levelSettings(level).target + "</b>";
     bestBox.innerHTML = "שלב שיא: <b>" + bestLevel + "</b>";
   }
 }
